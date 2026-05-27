@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>𝐑𝐎𝐇𝐀𝐍 𝐍𝐔𝐌𝐁𝐄𝐑 𝐒𝐇𝐎𝐓 𝐇𝐀𝐂𝐊</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #000; }
+        
+        iframe { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1;
+        }
+        
+        #predictionBox {
+            position: fixed; top: 150px; left: 50px; width: 230px;
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px; z-index: 99999;
+            touch-action: none; text-align: center; padding: 20px; color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        #boxTitle { font-size: 18px; font-weight: 900; color: yellow; text-shadow: 2px 2px 4px red; margin-bottom: 15px; }
+        .res-val { font-size: 30px; font-weight: 900; margin: 10px 0; }
+        .big { color: #00ff88; } .small { color: #ff3333; }
+        .timer { font-size: 28px; color: #ffcc00; font-weight: bold; margin: 10px 0; }
+        .tg-box { background: rgba(0,0,0,0.3); padding: 8px; border-radius: 10px; margin: 10px 0; }
+        .tg-btn { color: #00d2ff; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .hide-btn { background: #ff4757; color: white; border: none; padding: 8px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; }
+        
+        /* লোগো এবং লাইটিং স্টাইল */
+        .logo-container {
+            width: 70px; height: 70px; margin: 0 auto 15px;
+            border-radius: 50%; padding: 3px;
+            background: linear-gradient(45deg, #f09, #0ff, #ff0);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        .logo-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #000; }
+        
+        #rcFloating {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: #8b4513; color: white; border-radius: 50%;
+            display: none; align-items: center; justify-content: center;
+            font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 100000;
+        }
+    </style>
+</head>
+<body>
+
+<iframe src="https://hgnice3.site/#/register?invitationCode=499294115563"></iframe>
+
+<div id="predictionBox">
+    <div class="logo-container">
+        <img src="https://i.ibb.co/kV32jn34/1000007258.jpg" class="logo-img" alt="Logo">
+    </div>
+    <div id="boxTitle">𝐑𝐎𝐇𝐀𝐍 𝐍𝐔𝐌𝐁𝐄𝐑 𝐒𝐇𝐎𝐓 𝐇𝐀𝐂𝐊</div>
+    <div id="loginUI">
+        <input type="text" id="accessKey" style="width:80%; padding:8px; margin-bottom:10px; border-radius:5px;" placeholder="ENTER PASS">
+        <button onclick="checkKey()" style="width:85%; padding:8px; background:yellow; border:none; border-radius:5px; font-weight:bold;">ACTIVATE</button>
+    </div>
+    <div id="predictionUI" style="display:none;">
+        <div id="p_val" class="res-val">---</div>
+        <div class="timer" id="timer">01:00</div>
+        <div class="tg-box"><a href="https://t.me/Tkclub_officialBd1" target="_blank" class="tg-btn">JOIN TELEGRAM</a></div>
+        <button class="hide-btn" onclick="hideTool()">HIDE</button>
+    </div>
+</div>
+
+<div id="rcFloating" onclick="showTool()">BOSS</div>
+
+<script>
+    const box = document.getElementById("predictionBox");
+    const floating = document.getElementById("rcFloating");
+
+    function hideTool() { box.style.display = "none"; floating.style.display = "flex"; }
+    function showTool() { box.style.display = "block"; floating.style.display = "none"; }
+
+    let active = false, currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
+    box.addEventListener("touchstart", dragStart, {passive: false});
+    box.addEventListener("mousedown", dragStart);
+    document.addEventListener("touchend", dragEnd);
+    document.addEventListener("mouseup", dragEnd);
+    document.addEventListener("touchmove", drag, {passive: false});
+    document.addEventListener("mousemove", drag);
+
+    function dragStart(e) {
+        let event = e.type === "touchstart" ? e.touches[0] : e;
+        initialX = event.clientX - xOffset;
+        initialY = event.clientY - yOffset;
+        active = true;
+    }
+    function dragEnd() { initialX = currentX; initialY = currentY; active = false; }
+    function drag(e) {
+        if (active) {
+            e.preventDefault();
+            let event = e.type === "touchmove" ? e.touches[0] : e;
+            currentX = event.clientX - initialX;
+            currentY = event.clientY - initialY;
+            xOffset = currentX; yOffset = currentY;
+            box.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        }
+    }
+
+    function checkKey() {
+        if(document.getElementById("accessKey").value === "5691") {
+            document.getElementById("loginUI").style.display = "none";
+            document.getElementById("predictionUI").style.display = "block";
+            startEngine();
+        } else { alert("Wrong Password!"); }
+    }
+
+    function startEngine() {
+        setInterval(() => {
+            let s = new Date().getSeconds();
+            let rem = 60 - (s % 60);
+            if (rem === 60) rem = 0;
+            document.getElementById("timer").innerText = "00:" + (rem < 10 ? "0"+rem : rem);
+            if(rem === 0 || rem === 59) {
+                const types = ["BIG", "SMALL"];
+                const res = types[Math.floor(Math.random() * types.length)];
+                let numStr = (res === "BIG") ? Math.floor(Math.random() * 5) + 5 : Math.floor(Math.random() * 5);
+                const el = document.getElementById("p_val");
+                el.innerText = `${res} (${numStr})`; 
+                el.className = "res-val " + res.toLowerCase();
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
